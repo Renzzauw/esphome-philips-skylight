@@ -1,0 +1,16 @@
+# ESPHome build output and your own config
+/.esphome/
+/secrets.yaml
+/skylight.yaml
+
+# Python and test artifacts
+__pycache__/
+*.pyc
+/test_crypto
+
+# Logs, editors, OS
+*.log
+.venv/
+.vscode/
+.idea/
+.DS_Store

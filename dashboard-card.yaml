@@ -1,0 +1,90 @@
+# Home Assistant dashboard card for the Skylight.
+# Edit a dashboard > Add card > Manual, and paste this. Entity IDs assume the device is named "Skylight".
+type: vertical-stack
+cards:
+  - type: tile
+    entity: light.skylight
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+      - type: button
+        name: Refresh
+        icon: mdi:weather-sunset-up
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_on
+          target:
+            entity_id: light.skylight
+          data:
+            effect: Refresh
+      - type: button
+        name: Energize
+        icon: mdi:lightning-bolt
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_on
+          target:
+            entity_id: light.skylight
+          data:
+            effect: Energize
+      - type: button
+        name: Focus
+        icon: mdi:target
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_on
+          target:
+            entity_id: light.skylight
+          data:
+            effect: Focus
+      - type: button
+        name: Relax
+        icon: mdi:sofa
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_on
+          target:
+            entity_id: light.skylight
+          data:
+            effect: Relax
+      - type: button
+        name: Rest
+        icon: mdi:weather-night
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_on
+          target:
+            entity_id: light.skylight
+          data:
+            effect: Rest
+      - type: button
+        name: Auto rhythm
+        icon: mdi:sun-clock
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_on
+          target:
+            entity_id: light.skylight
+          data:
+            effect: Auto rhythm
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: button
+        name: Dimmer
+        icon: mdi:brightness-5
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.skylight_dimmer
+      - type: button
+        name: Brighter
+        icon: mdi:brightness-7
+        tap_action:
+          action: perform-action
+          perform_action: button.press
+          target:
+            entity_id: button.skylight_brighter

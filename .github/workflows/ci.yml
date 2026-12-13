@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1" # weekly, to catch new ESPHome releases
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  crypto-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libmbedtls-dev
+      - run: |
+          g++ -std=c++17 -Wall -Wextra -Werror -Icomponents/skylight_mesh tests/test_crypto.cpp \
+              components/skylight_mesh/mesh_crypto.cpp -lmbedcrypto -o test_crypto
+          ./test_crypto
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: platformio-${{ runner.os }}-${{ hashFiles('skylight.example.yaml') }}
+      - run: pip install esphome
+      - run: |
+          cp secrets.yaml.example secrets.yaml
+          echo "api_key: \"$(openssl rand -base64 32)\"" >> secrets.yaml
+          sed -i '0,/^api_key:/{/^api_key:/d}' secrets.yaml
+      - run: esphome compile skylight.example.yaml
