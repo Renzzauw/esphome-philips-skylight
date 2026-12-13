@@ -53,7 +53,7 @@ Add the component to your own ESPHome config without cloning this repo:
 
 ```yaml
 external_components:
-  - source: github://Renzzauw/skylight-esphome
+  - source: github://Renzzauw/esphome-philips-skylight
     components: [skylight_mesh]
 
 esp32_ble:
